@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Artisan Scent Collection | Sugarplum Country</title>
+  <meta name="description" content="Explore Sugarplum Country's carefully curated artisan scent collection." />
+  <link rel="stylesheet" href="styles.css?v=photo-coming-soon-1" />
+</head>
+<body>
+  <header class="brand-header">
+    <img src="assets/sugarplum-country-logo.png" alt="Sugarplum Country" />
+    <div class="header-title">
+      <span class="vine" aria-hidden="true">❦</span>
+      <h1>Artisan Scent Collection</h1>
+      <span class="vine mirror" aria-hidden="true">❦</span>
+    </div>
+    <nav aria-label="Main navigation">
+      <button id="site-search-button" type="button">⌕ <span>Search Website</span></button>
+      <button type="button">♙ <span>Account</span></button>
+      <button type="button">♧ <span>Cart</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="catalog" aria-labelledby="page-title">
+      <p class="breadcrumb">Home <span>/</span> Fragrance Collections</p>
+
+      <section id="collection-view">
+        <div class="ornament-title">
+          <span aria-hidden="true">❧</span>
+          <h2 id="page-title">Fragrance Collections</h2>
+          <span aria-hidden="true">❧</span>
+        </div>
+        <p class="intro">Sugarplum sources only the highest quality essential oils and other supplies to carefully curate every product in our scent line. Scents will soften and linger as the days pass. Items in this line make a wonderful addition to any gift package. New products coming soon!</p>
+        <button id="search-collections-button" class="search-collections-button" type="button">
+          <span aria-hidden="true">⌕</span>
+          Search the Fragrance Collection
+          <small>Search every published scent in every series</small>
+        </button>
+        <div id="family-grid" class="family-grid" aria-live="polite"></div>
+      </section>
+
+      <section id="series-view" hidden>
+        <button id="back-to-collections" class="back-button" type="button">← All Fragrance Collections</button>
+        <div class="ornament-title">
+          <span aria-hidden="true">❧</span>
+          <h2 id="series-title">Series</h2>
+          <span aria-hidden="true">❧</span>
+        </div>
+        <p class="intro">Search within this series, or select a scent to see its postcard and product choices.</p>
+        <div class="series-controls" role="search">
+          <label class="search-field">
+            <span aria-hidden="true">⌕</span>
+            <span class="sr-only">Search within this series</span>
+            <input id="series-search" type="search" placeholder="Search the series" autocomplete="off" />
+          </label>
+          <label class="select-field">
+            <span>Sort</span>
+            <select id="sort-order">
+              <option value="catalog">Collection order</option>
+              <option value="az">A–Z</option>
+              <option value="za">Z–A</option>
+            </select>
+          </label>
+        </div>
+        <div class="collection-rule"><span><strong id="result-count">0</strong> fragrances</span></div>
+        <div id="fragrance-grid" class="fragrance-grid" aria-live="polite"></div>
+        <div id="empty" class="empty" hidden>No fragrances match that search. Try another word.</div>
+        <nav id="pagination" class="pagination" aria-label="Fragrance pages"></nav>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="collection-search-dialog" class="search-dialog">
+    <button class="close" type="button" aria-label="Close collection search">×</button>
+    <div class="search-dialog-inner">
+      <h2>Search the Fragrance Collection</h2>
+      <p>Search every fragrance series by scent name, fragrance note, feeling, or product type.</p>
+      <label class="search-field">
+        <span aria-hidden="true">⌕</span>
+        <span class="sr-only">Search all fragrance collections</span>
+        <input id="collection-search" type="search" placeholder="Search the fragrance collection" autocomplete="off" />
+      </label>
+      <div id="collection-search-results" class="search-results" aria-live="polite"></div>
+    </div>
+  </dialog>
+
+  <dialog id="site-search-dialog" class="search-dialog">
+    <button class="close" type="button" aria-label="Close website search">×</button>
+    <div class="search-dialog-inner">
+      <h2>Search Sugarplum Country</h2>
+      <p>This main search remains separate and searches across the entire website.</p>
+      <label class="search-field">
+        <span aria-hidden="true">⌕</span>
+        <span class="sr-only">Search the entire website</span>
+        <input id="site-search" type="search" placeholder="Search the website" autocomplete="off" />
+      </label>
+      <div id="site-search-results" class="search-results" aria-live="polite"></div>
+    </div>
+  </dialog>
+
+  <dialog id="fragrance-dialog">
+    <button class="close" type="button" aria-label="Close fragrance details">×</button>
+    <article id="fragrance-detail"></article>
+  </dialog>
+
+    <script src="data.js?v=launch-1"></script>
+  <script src="organization.js?v=launch-1"></script>
+  <script src="script.js?v=photo-coming-soon-1"></script>
+</body>
+</html>
