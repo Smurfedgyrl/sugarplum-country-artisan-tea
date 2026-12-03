@@ -387,7 +387,8 @@ function openDetail(item) {
 }
 
 window.addEventListener("message", (event) => {
-  if (event.origin !== "https://www.sugarplumcountry.com" || !event.data?.type?.startsWith("sugarplum:scent-cart-")) return;
+  const parentOrigin = document.referrer ? new URL(document.referrer).origin : "https://www.sugarplumcountry.com";
+  if (event.origin !== parentOrigin || !event.data?.type?.startsWith("sugarplum:scent-cart-")) return;
   const button = detail.querySelector(".add-to-cart");
   if (button) {
     button.disabled = false;
