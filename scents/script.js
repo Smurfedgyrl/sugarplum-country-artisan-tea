@@ -372,7 +372,6 @@ function openDetail(item) {
       selectionMessage.textContent = "Cart testing is available inside the Sugarplum Country website.";
       return;
     }
-    const targetOrigin = document.referrer ? new URL(document.referrer).origin : "https://www.sugarplumcountry.com";
     window.parent.postMessage({
       type: "sugarplum:add-scent-to-cart",
       scentName: item.name,
@@ -380,15 +379,14 @@ function openDetail(item) {
       productName: product.name,
       option: selectedChoice,
       quantity
-    }, targetOrigin);
+    }, "*");
   });
 
   fragranceDialog.showModal();
 }
 
 window.addEventListener("message", (event) => {
-  const parentOrigin = document.referrer ? new URL(document.referrer).origin : "https://www.sugarplumcountry.com";
-  if (event.origin !== parentOrigin || !event.data?.type?.startsWith("sugarplum:scent-cart-")) return;
+  if (event.origin !== "https://www.sugarplumcountry.com" || !event.data?.type?.startsWith("sugarplum:scent-cart-")) return;
   const button = detail.querySelector(".add-to-cart");
   if (button) {
     button.disabled = false;
